@@ -1,0 +1,12 @@
+name = "flow-endpoint"
+main = "src/index.js"
+compatibility_date = "2024-11-05"
+
+[vars]
+API_URL = "https://example.com"
+SUPABASE_URL = "https://xyzcompany.supabase.co"
+SUPABASE_KEY = "super-secret-key"
+MONGO_API_URL = "https://data.mongodb-api.com/app/data-xxxx/endpoint/data/v1"
+MONGO_API_KEY = "mongo-api-key"
+MONGO_DB = "flow_db"
+MONGO_CLUSTER = "Cluster0"
