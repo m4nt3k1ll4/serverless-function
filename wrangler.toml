@@ -1,8 +1,10 @@
 name = "flow-endpoint"
 main = "src/index.js"
-compatibility_date = "2024-11-05"
+compatibility_date = "2025-11-06"
 
 [vars]
-API_URL = "https://example.com"
-SUPABASE_URL = "https://xyzcompany.supabase.co"
-SUPABASE_KEY = "super-secret-key"
+API_URL = "https://jsonplaceholder.typicode.com"
+
+SUPABASE_URL = "https://gouxyilghjwtmtsxquiz.supabase.co"
+
+SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdvdXh5aWxnaGp3dG10c3hxdWl6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjExMzc0MDUsImV4cCI6MjA3NjcxMzQwNX0.PE1cWZ0Sd0z73YdlDXTk3bcJqNdAb6JwKRBsPGFUVu8"

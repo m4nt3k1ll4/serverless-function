@@ -4,38 +4,41 @@ import { getEnv } from "../config/env.js";
 let supabase = null;
 
 export function initSupabase(env) {
-    const { SUPABASE_URL, SUPABASE_KEY } = getEnv(env);
+	const { SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY } = getEnv(env);
 
-    if (!SUPABASE_URL || !SUPABASE_KEY) {
-        throw new Error("Faltan variables de entorno de Supabase");
-    }
+	if (!SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY) {
+		throw new Error("Faltan variables de entorno de Supabase (URL o Service Role Key)");
+	}
 
-    if (!supabase) {
-        supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
-    }
+	if (!supabase) {
+		supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY);
+	}
 
-    return supabase;
+	return supabase;
 }
 
 export async function saveData(data, env) {
-    const supabase = initSupabase(env);
-    const { error } = await supabase.from("messages").insert([data]);
+	const supabase = initSupabase(env);
+	
+    // CAMBIO: Corregido el nombre de la tabla
+	const { error } = await supabase.from("supabase_connection").insert([data]); // <-- 'connection' con dos 'n'
 
-    if (error) {
-        throw new Error(`Supabase error: ${error.message}`);
-    }
+	if (error) {
+		throw new Error(`Supabase error: ${error.message}`);
+	}
 
-    return { success: true };
+	return { success: true };
 }
 
-// Ejemplo para lecturas (por si lo necesitas después)
 export async function getMessages(env) {
-    const supabase = initSupabase(env);
-    const { data, error } = await supabase.from("messages").select("*");
+	const supabase = initSupabase(env);
 
-    if (error) {
-        throw new Error(`Supabase error: ${error.message}`);
-    }
+    // CAMBIO: Corregido también aquí por consistencia
+	const { data, error } = await supabase.from("supabase_connection").select("*"); // <-- 'connection' con dos 'n'
 
-    return data;
+	if (error) {
+		throw new Error(`Supabase error: ${error.message}`);
+	}
+
+	return data;
 }
